@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SPU Movie</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap');
+
+    * { font-family: 'Sarabun', sans-serif; }
+
+    /* NAVBAR */
+    .navbar { background-color: #1a1a2e !important; }
+    .navbar-brand span.logo-spu { color: #fff; font-weight: 700; font-size: 1.4rem; letter-spacing:1px; }
+    .navbar-brand span.logo-spu b { color: #e94560; }
+    .navbar-brand small { color: #aaa; font-size: 0.55rem; display:block; letter-spacing:1px; }
+    .nav-link { color: #ddd !important; font-weight: 500; }
+    .nav-link:hover { color: #e94560 !important; }
+    .dropdown-menu { background-color: #16213e; border: none; }
+    .dropdown-item { color: #ddd; }
+    .dropdown-item:hover { background-color: #e94560; color: #fff; }
+    .navbar-toggler { border-color: #e94560; display: block !important; }
+    .navbar-toggler-icon { filter: invert(1); }
+    .navbar-collapse { background-color: #1a1a2e; }
+    .navbar-collapse .nav-link { padding: 0.6rem 1.2rem !important; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .navbar-collapse .dropdown-menu { position: static !important; background: #12122a; border: none; padding-left: 1rem; }
+
+    /* BANNER */
+    .banner {
+      position: relative;
+      height: 520px;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .banner::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1400&q=80') center/cover no-repeat;
+      opacity: 0.35;
+    }
+    .banner-content { position: relative; text-align: center; color: #fff; }
+    .banner-content h1 {
+      font-size: 2.8rem; font-weight: 700;
+      text-shadow: 0 2px 20px rgba(233,69,96,0.8);
+      background: linear-gradient(90deg, #fff, #e94560);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .banner-content p { font-size: 1.1rem; color: #ccc; margin-top: 0.5rem; }
+    .banner-content .btn { margin-top: 1rem; background:#e94560; border:none; padding: 0.6rem 2rem; font-size:1rem; }
+    .banner-content .btn:hover { background:#c73652; }
+
+    /* SECTION TITLES */
+    .section-title {
+      font-size: 1.8rem; font-weight: 700; color: #1a1a2e;
+      border-left: 5px solid #e94560; padding-left: 0.75rem; margin-bottom: 1.5rem;
+    }
+
+    /* CARDS */
+    .movies-section { background: #f8f9fa; padding: 60px 0; }
+    .movie-card { border: none; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.1); transition: transform 0.3s; height: 100%; }
+    .movie-card:hover { transform: translateY(-6px); }
+    .movie-card img { height: 320px; object-fit: cover; width: 100%; }
+    .movie-card .card-body { background: #fff; }
+    .movie-card .card-title { font-weight: 700; font-size: 1rem; color: #1a1a2e; }
+    .btn-detail { background: #e94560; color: #fff; border: none; border-radius: 6px; padding: 0.4rem 1.2rem; font-size: 0.9rem; }
+    .btn-detail:hover { background: #c73652; color: #fff; }
+
+    /* MODAL */
+    .modal-header { background: #1a1a2e; color: #fff; }
+    .modal-header .btn-close { filter: invert(1); }
+    .modal-body img { border-radius: 8px; }
+    .info-label { font-weight: 700; color: #e94560; }
+
+    /* ABOUT */
+    .about-section { padding: 60px 0; background: #fff; }
+    .about-card { background: linear-gradient(135deg, #1a1a2e, #302b63); color: #fff; border-radius: 16px; padding: 2.5rem; }
+    .about-card p { color: #ccc; line-height: 1.9; }
+
+    /* CONTACT */
+    .contact-section { padding: 60px 0; background: #f0f2f5; }
+    .contact-form { background: #fff; border-radius: 16px; padding: 2.5rem; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .contact-form .form-control:focus { border-color: #e94560; box-shadow: 0 0 0 0.2rem rgba(233,69,96,0.15); }
+    .btn-submit { background: #e94560; border: none; color: #fff; padding: 0.6rem 2rem; border-radius: 8px; font-size: 1rem; }
+    .btn-submit:hover { background: #c73652; color: #fff; }
+
+    /* FOOTER */
+    footer { background: #1a1a2e; color: #ccc; padding: 2.5rem 0; text-align: center; }
+    footer .social-icons a {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 50px; height: 50px; border-radius: 12px; font-size: 1.5rem;
+      margin: 0 0.5rem; text-decoration: none; transition: transform 0.2s;
+    }
+    footer .social-icons a:hover { transform: scale(1.15); }
+    .icon-fb { background: #1877f2; color: #fff; }
+    .icon-ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); color: #fff; }
+    .icon-line { background: #06c755; color: #fff; }
+    footer .copyright { margin-top: 1rem; font-size: 0.85rem; color: #888; }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <span class="logo-spu">SPU<b>MOVIE</b><small>SCHOOL OF INFORMATION TECHNOLOGY</small></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">ภาพยนตร์</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#movies">Interstellar</a></li>
+            <li><a class="dropdown-item" href="#movies">The Dark Knight</a></li>
+            <li><a class="dropdown-item" href="#movies">Inception</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="#about">เกี่ยวกับเรา</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">ติดต่อเรา</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== BANNER ===== -->
+<section class="banner">
+  <div class="banner-content">
+    <h1>สัมผัสโลกของภาพยนตร์สุดมันส์</h1>
+    <p>รวมภาพยนตร์ระดับโลก ดูได้ทุกที่ทุกเวลา กับ SPU Movie</p>
+    <a href="#movies" class="btn btn-danger">ดูภาพยนตร์ทั้งหมด</a>
+  </div>
+</section>
+
+<!-- ===== MOVIES SECTION ===== -->
+<section class="movies-section" id="movies">
+  <div class="container">
+    <h2 class="section-title">ภาพยนตร์แนะนำ</h2>
+    <div class="row g-4">
+
+      <!-- Card 1 -->
+      <div class="col-md-4">
+        <div class="card movie-card">
+          <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=400&q=80" alt="Interstellar"/>
+          <div class="card-body">
+            <h5 class="card-title">Interstellar</h5>
+            <p class="card-text text-muted" style="font-size:0.85rem;">การเดินทางข้ามมิติเพื่อค้นหาดาวใหม่ให้มวลมนุษยชาติ...</p>
+            <button class="btn-detail" data-bs-toggle="modal" data-bs-target="#modal1">ดูรายละเอียด</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-md-4">
+        <div class="card movie-card">
+          <img src="https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=400&q=80" alt="The Dark Knight"/>
+          <div class="card-body">
+            <h5 class="card-title">The Dark Knight</h5>
+            <p class="card-text text-muted" style="font-size:0.85rem;">แบทแมนเผชิญหน้ากับโจ๊กเกอร์ผู้นำความโกลาหลสู่เมืองก็อตแธม...</p>
+            <button class="btn-detail" data-bs-toggle="modal" data-bs-target="#modal2">ดูรายละเอียด</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-md-4">
+        <div class="card movie-card">
+          <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?w=400&q=80" alt="Inception"/>
+          <div class="card-body">
+            <h5 class="card-title">Inception</h5>
+            <p class="card-text text-muted" style="font-size:0.85rem;">การเจาะเข้าสู่ห้วงความฝันเพื่อฝังความคิดในจิตใต้สำนึก...</p>
+            <button class="btn-detail" data-bs-toggle="modal" data-bs-target="#modal3">ดูรายละเอียด</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MODAL 1 -->
+<div class="modal fade" id="modal1" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Interstellar — รายละเอียด</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=400&q=80" class="img-fluid" alt=""/>
+          </div>
+          <div class="col-md-8">
+            <p><span class="info-label">ชื่อภาพยนตร์:</span> Interstellar</p>
+            <p><span class="info-label">ผู้กำกับ:</span> Christopher Nolan</p>
+            <p><span class="info-label">ผู้เขียนบท:</span> Jonathan Nolan, Christopher Nolan</p>
+            <p><span class="info-label">นักแสดงนำ:</span> Matthew McConaughey, Anne Hathaway, Jessica Chastain</p>
+            <p><span class="info-label">เนื้อเรื่องย่อ:</span> ในอนาคตที่โลกกำลังจะสิ้นสุด กลุ่มนักบินอวกาศออกเดินทางผ่านรูหนอนเพื่อค้นหาดาวดวงใหม่ที่มนุษยชาติจะอยู่อาศัยได้ การเดินทางนี้ทดสอบขีดจำกัดของวิทยาศาสตร์ ความรัก และเวลา</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">ปิด</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 2 -->
+<div class="modal fade" id="modal2" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">The Dark Knight — รายละเอียด</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <img src="https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=400&q=80" class="img-fluid" alt=""/>
+          </div>
+          <div class="col-md-8">
+            <p><span class="info-label">ชื่อภาพยนตร์:</span> The Dark Knight</p>
+            <p><span class="info-label">ผู้กำกับ:</span> Christopher Nolan</p>
+            <p><span class="info-label">ผู้เขียนบท:</span> Jonathan Nolan, Christopher Nolan, David S. Goyer</p>
+            <p><span class="info-label">นักแสดงนำ:</span> Christian Bale, Heath Ledger, Aaron Eckhart</p>
+            <p><span class="info-label">เนื้อเรื่องย่อ:</span> แบทแมนต้องเผชิญหน้ากับโจ๊กเกอร์ อาชญากรผู้ไร้เหตุผลที่นำความวุ่นวายและความหวาดกลัวมาสู่เมืองก็อตแธม การต่อสู้ครั้งนี้บีบให้แบทแมนต้องตั้งคำถามกับทุกสิ่งที่เขายืนหยัดอยู่</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">ปิด</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 3 -->
+<div class="modal fade" id="modal3" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Inception — รายละเอียด</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?w=400&q=80" class="img-fluid" alt=""/>
+          </div>
+          <div class="col-md-8">
+            <p><span class="info-label">ชื่อภาพยนตร์:</span> Inception</p>
+            <p><span class="info-label">ผู้กำกับ:</span> Christopher Nolan</p>
+            <p><span class="info-label">ผู้เขียนบท:</span> Christopher Nolan</p>
+            <p><span class="info-label">นักแสดงนำ:</span> Leonardo DiCaprio, Joseph Gordon-Levitt, Elliot Page</p>
+            <p><span class="info-label">เนื้อเรื่องย่อ:</span> Dom Cobb นักขโมยความลับผู้มีความสามารถพิเศษในการเข้าสู่ห้วงฝันของผู้อื่น ได้รับมอบหมายภารกิจที่ยากที่สุด นั่นคือการ "ฝัง" ความคิดลงในจิตใต้สำนึกของเป้าหมาย แทนที่จะขโมยมันออกมา</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">ปิด</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<section class="about-section" id="about">
+  <div class="container">
+    <h2 class="section-title">เกี่ยวกับเรา</h2>
+    <div class="about-card">
+      <div class="row align-items-center g-4">
+        <div class="col-md-2 text-center">
+          <i class="bi bi-film" style="font-size:4rem; color:#e94560;"></i>
+        </div>
+        <div class="col-md-10">
+          <h4 style="color:#fff; font-weight:700;">SPU Movie — แพลตฟอร์มภาพยนตร์ออนไลน์</h4>
+          <p>เราคือแพลตฟอร์มสตรีมมิ่งภาพยนตร์ออนไลน์ที่รวบรวมภาพยนตร์คุณภาพสูงจากทั่วทุกมุมโลก ไม่ว่าจะเป็นหนังไทย หนังต่างประเทศ หรืออนิเมะ ก็สามารถรับชมได้ในที่เดียว</p>
+          <p>ก่อตั้งโดยนักศึกษาคณะเทคโนโลยีสารสนเทศ มหาวิทยาลัย SPU เพื่อนำความบันเทิงมาสู่ทุกครัวเรือนผ่านเทคโนโลยีล้ำสมัย ด้วยระบบสตรีมมิ่งความละเอียดสูง และ UI/UX ที่ใช้งานง่าย</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <h2 class="section-title">ติดต่อเรา</h2>
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <div class="contact-form">
+          <div class="mb-3">
+            <label class="form-label fw-semibold">ชื่อ-นามสกุล</label>
+            <input type="text" class="form-control" placeholder="กรอกชื่อ-นามสกุล"/>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">อีเมล</label>
+            <input type="email" class="form-control" placeholder="กรอกอีเมล"/>
+          </div>
+          <div class="mb-4">
+            <label class="form-label fw-semibold">ข้อความ</label>
+            <textarea class="form-control" rows="5" placeholder="กรอกข้อความ..."></textarea>
+          </div>
+          <button class="btn-submit">ส่งข้อมูล</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p class="copyright">© 2025 Movie By [Thanapat Wattanapholmongkol 68115408]</p>
+  <div class="social-icons mt-3">
+    <a href="https://facebook.com" target="_blank" class="icon-fb"><i class="bi bi-facebook"></i></a>
+    <a href="https://instagram.com" target="_blank" class="icon-ig"><i class="bi bi-instagram"></i></a>
+    <a href="https://line.me" target="_blank" class="icon-line"><i class="bi bi-line"></i></a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
